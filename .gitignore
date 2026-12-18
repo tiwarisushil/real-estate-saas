@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# Backend — API server (Node + TypeScript + Mongoose)
+#
+# Paths here are relative to backend/. The repository root also has a .gitignore
+# covering the same ground; this one stands on its own so the folder stays safe
+# if it is ever moved, split out, or deployed by itself.
+# ---------------------------------------------------------------------------
+
+# --- Secrets --------------------------------------------------------------
+# .env holds MONGO_URI, the JWT secrets and INTEGRATION_ENCRYPTION_KEY — the key
+# that decrypts every tenant's Meta and Google credentials. Never commit it.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+serviceAccount*.json
+
+# --- Dependencies & build -------------------------------------------------
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+# package-lock.json stays tracked — it pins the versions these builds were verified against.
+
+# --- Runtime data ---------------------------------------------------------
+# Tenant uploads: org logos, project media, buyer documents. Recreated at boot
+# by middleware/upload.ts, so an empty checkout is fine.
+uploads/
+tmp/
+temp/
+
+# --- Logs & caches --------------------------------------------------------
+logs/
+*.log
+npm-debug.log*
+.cache/
+.eslintcache
+
+# --- Tests ----------------------------------------------------------------
+coverage/
+.nyc_output/
+
+# --- Database dumps -------------------------------------------------------
+# A mongodump of a client's leads is real customer data, not source.
+dump/
+*.bson
+*.sql
+
+# --- Scratch --------------------------------------------------------------
+# Throwaway scripts. zztmp* is the prefix used for temporary test harnesses.
+zztmp*
+*.bak
+*.orig
+scratch/
